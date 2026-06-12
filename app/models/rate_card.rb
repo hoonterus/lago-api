@@ -35,6 +35,7 @@ class RateCard < ApplicationRecord
   # inclusion error fires for a provided-but-unknown currency.
   validates :currency, presence: true, inclusion: {in: currency_list, allow_nil: true}
   validate :validate_filter_belongs_to_item
+  validate :validate_regroup_paid_fees
 
   default_scope -> { kept }
 
@@ -44,6 +45,15 @@ class RateCard < ApplicationRecord
     return if product_item_filter.product_item_id == product_item_id
 
     errors.add(:product_item_filter, :does_not_belong_to_product_item)
+  end
+
+  # Paid-fee regrouping only exists for advance fees kept off the invoice
+  # (v1: Charge#validate_regroup_paid_fees, invoiceable == display_on_invoice).
+  def validate_regroup_paid_fees
+    return if regroup_paid_fees.nil?
+    return if advance? && !display_on_invoice?
+
+    errors.add(:regroup_paid_fees, :only_compatible_with_pay_in_advance_and_non_invoiceable)
   end
 
   def self.ransackable_attributes(_auth_object = nil)
