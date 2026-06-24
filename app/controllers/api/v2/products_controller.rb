@@ -3,6 +3,8 @@
 module Api
   module V2
     class ProductsController < Api::BaseController
+      include Api::RequiresProductCatalog
+
       def create
         result = ::Products::CreateService.call(
           organization: current_organization,

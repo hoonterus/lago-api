@@ -3,6 +3,8 @@
 module Api
   module V2
     class RateCardsController < Api::BaseController
+      include Api::RequiresProductCatalog
+
       def create
         if create_params.key?(:product_item_filter_code) && product_item && product_item_filter.nil?
           return not_found_error(resource: "product_item_filter")

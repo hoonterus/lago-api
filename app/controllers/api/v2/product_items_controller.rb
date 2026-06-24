@@ -3,6 +3,8 @@
 module Api
   module V2
     class ProductItemsController < Api::BaseController
+      include Api::RequiresProductCatalog
+
       def create
         if input_params.key?(:product_code) && product.nil?
           return not_found_error(resource: "product")

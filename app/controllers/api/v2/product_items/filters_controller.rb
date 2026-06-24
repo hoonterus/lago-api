@@ -4,6 +4,8 @@ module Api
   module V2
     module ProductItems
       class FiltersController < Api::BaseController
+        include Api::RequiresProductCatalog
+
         before_action :find_product_item
         before_action :find_product_item_filter, only: %i[show update destroy]
 
