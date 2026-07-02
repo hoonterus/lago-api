@@ -39,7 +39,7 @@ end
 #
 #  id                        :uuid             not null, primary key
 #  deleted_at                :datetime
-#  value                     :string           not null
+#  value                     :string
 #  created_at                :datetime         not null
 #  updated_at                :datetime         not null
 #  billable_metric_filter_id :uuid             not null
